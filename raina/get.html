@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RaiNa : Thai Farm Story</title>
+<meta name="description" content="Download RaiNa : Thai Farm Story — free on Google Play and the App Store.">
+<style>
+  :root { --bg: #f4f9ec; --ink: #5e3a1c; --btn: #3b8a2f; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink);
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  p { margin: 0 0 20px; }
+  a.btn { display: block; margin: 10px auto; max-width: 280px; padding: 14px 18px; border-radius: 12px; background: var(--btn);
+          color: #fff; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RaiNa : Thai Farm Story</h1>
+  <p>เกมฟาร์มไทย เล่นฟรี · Free Thai farm game</p>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.doubleocodework.raina">Google Play</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6822892686">App Store</a>
+</main>
+<script>
+  // One link for posts and ad bios: phones go straight to their own store; desktops see both buttons.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var q = location.search.replace(/^\?/, "");
+    var play = document.getElementById("play").href + (q ? "&referrer=" + encodeURIComponent(q) : "");
+    var ios = document.getElementById("ios").href;
+    if (/android/i.test(ua)) location.replace(play);
+    else if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && "ontouchend" in document)) location.replace(ios);
+  })();
+</script>
+</body>
+</html>
